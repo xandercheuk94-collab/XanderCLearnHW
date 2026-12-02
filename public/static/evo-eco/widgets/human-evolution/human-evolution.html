@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human evolution · LearnHW</title>
+  <link rel="stylesheet" href="tree.css">
+  <script src="tree.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Human evolution</h1>
+      <p>Trace eight species across four million years. Select a fossil to explore its place in the tree.</p>
+    </header>
+    <div class="explorer">
+      <section class="tree-panel" aria-labelledby="tree-title">
+        <div class="toolbar">
+          <h2 id="tree-title">Family tree</h2>
+          <div class="tools">
+          <button id="open-compare" type="button">Compare specimens</button>
+          <label>Zoom view
+            <select id="view">
+              <option value="all">Whole tree</option>
+              <option value="early">Early branches</option>
+              <option value="paranthropus">Paranthropus branch</option>
+              <option value="homo">Homo branch</option>
+              <option value="recent">Recent Homo</option>
+            </select>
+          </label>
+          </div>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Species timeline, scroll horizontally on small screens">
+          <div id="chart">
+            <div class="axis-title">Time before present</div>
+            <svg id="lines" aria-hidden="true" preserveAspectRatio="none"></svg>
+            <div id="ticks" aria-hidden="true"></div>
+            <div id="nodes" role="group" aria-label="Select a species"></div>
+          </div>
+        </div>
+        <footer class="legend">
+          <span><i></i>Known time range</span>
+          <span><i class="dashed"></i>Possible relationship</span>
+        </footer>
+      </section>
+      <section class="profile" aria-labelledby="species-name">
+        <figure>
+          <img id="portrait" alt="">
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div class="profile-text" aria-live="polite" aria-atomic="true">
+          <h2 id="species-name"></h2>
+          <dl>
+            <dt>When</dt><dd id="when"></dd>
+            <dt>Where</dt><dd id="where"></dd>
+          </dl>
+          <p id="trait"></p>
+          <h3>What to look for</h3>
+          <p id="look"></p>
+          <a id="source" target="_blank" rel="noopener">Smithsonian species profile</a>
+          <a id="dating" hidden target="_blank" rel="noopener">Fossil dating study</a>
+        </div>
+      </section>
+    </div>
+    <dialog id="compare" aria-labelledby="compare-title">
+      <div class="toolbar">
+        <h2 id="compare-title">Compare specimens</h2>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+      <p class="compare-note">Compare shapes across the two images. Each photograph has its own scale and viewing angle.</p>
+      <div id="pair"></div>
+      <p id="overlap" aria-live="polite"></p>
+    </dialog>
+    <template id="comparison-card">
+      <section class="comparison-card">
+        <label><span></span><select></select></label>
+        <figure><img alt=""><figcaption></figcaption></figure>
+        <dl><dt>When</dt><dd class="when"></dd><dt>Where</dt><dd class="where"></dd></dl>
+        <h3>What to look for</h3><p class="look"></p>
+      </section>
+    </template>
+    <p class="note">Dates are approximate. Branches suggest shared ancestry. The exact ancestors and dates of splits remain uncertain. <a href="images/credits.html">Image credits</a></p>
+  </main>
+</body>
+</html>

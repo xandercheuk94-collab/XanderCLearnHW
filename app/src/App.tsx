@@ -3,6 +3,7 @@ import { Routes, Route, Link, NavLink, Navigate, useLocation, useParams } from '
 import Home from './pages/Home.tsx'
 import Chem from './pages/Chem.tsx'
 import Econ from './pages/Econ.tsx'
+import EvoEco from './pages/EvoEco.tsx'
 import Math from './pages/Math.tsx'
 import Code from './pages/Code.tsx'
 import Stats from './pages/Stats.tsx'
@@ -11,7 +12,7 @@ import Lessons from './pages/Lessons.tsx'
 import TeachingResources from './pages/TeachingResources.tsx'
 import StaticEmbed from './pages/StaticEmbed.tsx'
 import WidgetRoute from './pages/WidgetRoute.tsx'
-import { CODE_WIDGETS, HISTORY_WIDGETS, HTCS_LESSON_WIDGETS, MATH_WIDGETS, STATS_WIDGETS } from './pages/widgetMaps'
+import { CODE_WIDGETS, EVO_ECO_WIDGETS, HISTORY_WIDGETS, HTCS_LESSON_WIDGETS, MATH_WIDGETS, STATS_WIDGETS } from './pages/widgetMaps'
 import HtcsLessons from './pages/HtcsLessons.tsx'
 import History from './history/History.tsx'
 import StyleGuide from './admin/StyleGuide.tsx'
@@ -78,6 +79,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/stats': 'Statistics',
   '/chem': 'Chemistry',
   '/econ': 'Economics',
+  '/evo-eco': 'Evo Eco',
   '/history': 'History',
   '/teaching-resources': 'Teaching Resources',
   '/teaching-resources/lessons': 'Lessons',
@@ -171,6 +173,8 @@ export default function App() {
         <Route path="chem/overview" element={<Navigate to="/#subject-chem" replace />} />
         <Route path="chem/crystallization" element={<StaticEmbed title="Crystallization Explorer" src="/static/chem/crystallization/crystallization.html" />} />
         <Route path="econ" element={<Econ />} />
+        <Route path="evo-eco" element={<EvoEco />} />
+        <Route path="evo-eco/:widget" element={<WidgetRoute widgets={EVO_ECO_WIDGETS} backTo="/evo-eco" />} />
         <Route path="econ/overview" element={<Navigate to="/#subject-econ" replace />} />
         <Route path="econ/imperfect-competitor" element={<StaticEmbed title="Imperfect Competitor" src="/static/econ/widgets/imperfect-competitor/imperfect-competitor.html" />} />
         <Route path="econ/production-cost" element={<StaticEmbed title="Production Cost" src="/static/econ/widgets/production-cost/production-cost.html" />} />
