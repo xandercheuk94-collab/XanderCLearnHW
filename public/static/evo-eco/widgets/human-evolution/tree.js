@@ -66,13 +66,10 @@ const lateHomo = { age: 0.65, children: ['neanderthalensis', 'sapiens'] };
 // An unresolved fork leaves the ancestry of the Flores population open.
 const homo = { age: 2.6, children: ['habilis', 'erectus', 'floresiensis', lateHomo] };
 const tree = { age: 4, children: ['afarensis', { age: 2.8, children: [paranthropus, homo] }] };
-const views = {
-  all: { ticks: [4, 3, 2, 1, 0], ids: Object.keys(species) },
-  early: { ticks: [4, 3.5, 3, 2.5, 2, 1.5, 1], ids: ['afarensis', 'boisei', 'robustus', 'habilis', 'erectus'] },
-  paranthropus: { ticks: [2.5, 2, 1.5, 1], ids: paranthropus.children },
-  homo: { ticks: [2.6, 2, 1.5, 1, 0.5, 0], ids: ['habilis', 'erectus', 'floresiensis', 'neanderthalensis', 'sapiens'] },
-  recent: { ticks: [0.8, 0.6, 0.4, 0.2, 0], ids: ['erectus', 'floresiensis', 'neanderthalensis', 'sapiens'] },
-};
+const ids = Object.keys(species);
+const maxZoom = 32;
+let zoom = 1;
+const viewport = document.querySelector('.scroll');
 
 const byId = id => document.getElementById(id);
 let selected = 'afarensis';
@@ -93,10 +90,7 @@ function selectSpecies(id) {
 }
 
 function drawTree() {
-  const { ticks, ids } = views[byId('view').value];
-  const oldest = ticks[0];
-  const newest = ticks[ticks.length - 1];
-  const x = age => 35 + 930 * (oldest - age) / (oldest - newest);
+  const x = age => 35 + 930 * (4 - age) / 4;
   const row = id => 122 + ids.indexOf(id) * 72;
   const height = row(ids[ids.length - 1]) + 24;
   const lines = byId('lines');
@@ -111,22 +105,11 @@ function drawTree() {
     for (const [key, value] of Object.entries({ class: css, x1, y1, x2, y2 })) line.setAttribute(key, value);
     lines.append(line);
   }
-  for (const age of ticks) {
-    const tick = document.createElement('span');
-    tick.className = 'tick';
-    tick.style.left = x(age) / 10 + '%';
-    tick.textContent = age === 0 ? 'Today' : age >= 1 ? age + ' million' : age * 1000 + ',000';
-    byId('ticks').append(tick);
-    drawLine('grid', x(age), 58, x(age), height - 7);
-  }
-
-  // Prune hidden species before drawing forks for the selected branch.
   function drawFork(node) {
     if (typeof node === 'string') {
-      return ids.includes(node) ? { age: species[node].start, y: row(node) } : null;
+      return { age: species[node].start, y: row(node) };
     }
-    const children = node.children.map(drawFork).filter(Boolean);
-    if (children.length < 2) return children[0];
+    const children = node.children.map(drawFork);
     const y = (children[0].y + children[children.length - 1].y) / 2;
     for (const child of children) drawLine('branch', x(node.age), y, x(child.age), child.y);
     return { age: node.age, y };
@@ -135,8 +118,8 @@ function drawTree() {
 
   for (const id of ids) {
     const entry = species[id];
-    const from = x(Math.min(entry.start, oldest));
-    const to = x(Math.max(entry.end, newest));
+    const from = x(entry.start);
+    const to = x(entry.end);
     drawLine('range', from, row(id), to, row(id));
 
     const button = document.createElement('button');
@@ -159,12 +142,75 @@ function drawTree() {
     });
     byId('nodes').append(button);
   }
-  selectSpecies(ids.includes(selected) ? selected : ids[0]);
-  document.querySelector('.scroll').scrollLeft = 0;
+  selectSpecies(selected);
 }
 
-byId('view').addEventListener('change', drawTree);
+function updateScale() {
+  const chart = byId('chart');
+  chart.style.width = Math.max(540, viewport.clientWidth) * zoom + 'px';
+  const ticks = byId('ticks');
+  const grid = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  grid.id = 'time-grid';
+  byId('time-grid')?.remove();
+  byId('lines').prepend(grid);
+  ticks.replaceChildren();
+  // Keep tick labels readable as the time axis expands.
+  const step = [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2].find(
+    interval => interval / 4 * chart.clientWidth * 0.93 >= 85
+  );
+  for (let i = 0; i <= Math.round(4 / step); i++) {
+    const age = 4 - i * step;
+    const x = 35 + 930 * i * step / 4;
+    const tick = document.createElement('span');
+    tick.className = 'tick';
+    tick.style.left = x / 10 + '%';
+    tick.textContent = age === 0 ? 'Today' : age >= 1
+      ? Number(age.toFixed(3)) + ' million' : Math.round(age * 1000000).toLocaleString('en-US');
+    ticks.append(tick);
+    const line = document.createElementNS(grid.namespaceURI, 'line');
+    line.setAttribute('class', 'grid');
+    line.setAttribute('x1', x);
+    line.setAttribute('x2', x);
+    line.setAttribute('y1', 58);
+    line.setAttribute('y2', chart.clientHeight - 7);
+    grid.append(line);
+  }
+  byId('zoom-out').disabled = zoom === 1;
+  byId('zoom-in').disabled = zoom === maxZoom;
+  byId('reset-zoom').disabled = zoom === 1 && viewport.scrollLeft === 0;
+}
+
+function zoomAt(factor, offset = viewport.clientWidth / 2) {
+  const next = Math.min(maxZoom, Math.max(1, zoom * factor));
+  if (next === zoom) return false;
+  const fraction = (viewport.scrollLeft + offset) / byId('chart').clientWidth;
+  zoom = next;
+  updateScale();
+  viewport.scrollLeft = fraction * byId('chart').clientWidth - offset;
+  return true;
+}
+
+viewport.addEventListener('wheel', event => {
+  if (!event.deltaY || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+  const delta = Math.max(-400, Math.min(400, event.deltaY * unit));
+  if (zoomAt(Math.exp(-delta * 0.0025), event.clientX - viewport.getBoundingClientRect().left)) {
+    event.preventDefault();
+  }
+}, { passive: false });
+byId('zoom-in').addEventListener('click', () => zoomAt(1.5));
+byId('zoom-out').addEventListener('click', () => zoomAt(1 / 1.5));
+byId('reset-zoom').addEventListener('click', () => {
+  zoom = 1;
+  viewport.scrollLeft = 0;
+  updateScale();
+});
+viewport.addEventListener('scroll', () => {
+  byId('reset-zoom').disabled = zoom === 1 && viewport.scrollLeft === 0;
+});
 drawTree();
+updateScale();
+new ResizeObserver(updateScale).observe(viewport);
 
 const cards = ['boisei', 'robustus'].map((id, index) => {
   const card = byId('comparison-card').content.firstElementChild.cloneNode(true);

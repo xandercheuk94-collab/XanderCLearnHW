@@ -22,7 +22,7 @@ label { font-size: .875rem; color: #435347; }
 select { font: inherit; font-weight: 600; border: 1px solid var(--rule); border-radius: 5px; background: #f7f9f5; color: var(--green); margin-left: 5px; padding: 8px; cursor: pointer; }
 .scroll { overflow-x: auto; }
 #chart { min-width: 540px; position: relative; isolation: isolate; }
-.axis-title { padding: 14px 3.5%; font-size: .8rem; color: #55625a; }
+.axis-title { position: sticky; left: 0; width: max-content; padding: 14px 18px; font-size: .8rem; color: #55625a; }
 #lines { width: 100%; height: 100%; position: absolute; inset: 0; z-index: -1; }
 #lines path, #lines line { vector-effect: non-scaling-stroke; fill: none; }
 .grid { stroke: #e4e9e2; }
@@ -86,3 +86,6 @@ dialog::backdrop { background: #17251edd; }
   .comparison-card select { font-size: .875rem; padding-inline: 2px; }
   .comparison-card dd + dt { margin-top: 6px; }
 }
+
+.zoom-hint { padding: 10px 22px 0; font-size: .875rem; color: #46554b; }
+.tools button:disabled { opacity: .45; cursor: default; }

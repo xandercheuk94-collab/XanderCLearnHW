@@ -18,19 +18,14 @@
         <div class="toolbar">
           <h2 id="tree-title">Family tree</h2>
           <div class="tools">
-          <button id="open-compare" type="button">Compare specimens</button>
-          <label>Zoom view
-            <select id="view">
-              <option value="all">Whole tree</option>
-              <option value="early">Early branches</option>
-              <option value="paranthropus">Paranthropus branch</option>
-              <option value="homo">Homo branch</option>
-              <option value="recent">Recent Homo</option>
-            </select>
-          </label>
+            <button id="open-compare" type="button">Compare specimens</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="reset-zoom" type="button">Reset view</button>
           </div>
         </div>
-        <div class="scroll" tabindex="0" role="region" aria-label="Species timeline, scroll horizontally on small screens">
+        <p class="zoom-hint" id="zoom-hint">Point at a branch and scroll up to zoom in or down to zoom out. Scroll sideways to explore.</p>
+        <div class="scroll" aria-describedby="zoom-hint" tabindex="0" role="region" aria-label="Species timeline, scroll horizontally on small screens">
           <div id="chart">
             <div class="axis-title">Time before present</div>
             <svg id="lines" aria-hidden="true" preserveAspectRatio="none"></svg>
