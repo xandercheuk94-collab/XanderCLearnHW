@@ -46,9 +46,9 @@ export const STATS_WIDGETS: Record<string, WidgetInfo> = {
 
 export const EVO_ECO_WIDGETS: Record<string, WidgetInfo> = {
   'human-evolution': {
-    title: 'Human Evolution',
+    title: 'Primate Canopy',
     src: '/static/evo-eco/widgets/human-evolution/human-evolution.html',
-    blurb: 'Follow branches of the human family tree and compare eight species through the fossil record.',
+    blurb: 'Explore 30 living and extinct primates through photographs, life reconstructions, and branching family relationships.',
   },
 }
 

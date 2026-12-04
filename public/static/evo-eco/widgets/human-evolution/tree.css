@@ -89,3 +89,120 @@ dialog::backdrop { background: #17251edd; }
 
 .zoom-hint { padding: 10px 22px 0; font-size: .875rem; color: #46554b; }
 .tools button:disabled { opacity: .45; cursor: default; }
+
+/* The chart is one continuous plate. Its ruler stays visible while panning. */
+.explorer { grid-template-columns: minmax(0, 1fr); }
+.scroll { height: clamp(350px, 60vh, 640px); overflow: auto; position: relative; overflow-anchor: none; background: #f8f6ed; cursor: grab; }
+.scroll:active { cursor: grabbing; }
+#chart { min-width: 0; background-image: radial-gradient(ellipse at 50% 45%, #fffdf6, #f4f1e6); }
+#lines .wood { fill: #847460; }
+#lines .record { fill: #324a35; }
+#lines .grain { stroke: #efe6d4; stroke-width: .48; opacity: .8; }
+#lines .grid { stroke: #90866c; opacity: .12; }
+.ruler { height: 30px; position: sticky; top: 0; z-index: 4; background: #f7f5ebf2; border-bottom: 1px solid #dad7ca; pointer-events: none; }
+.tick { top: 4px; }
+.family, .specimen { position: absolute; cursor: pointer; color: #283e2e; }
+.family { padding: 2px 5px; transform: translate(-50%, -110%); border: 0; background: #f9f7edf0; font: italic clamp(.9rem,2vw,1.65rem) Georgia,serif; text-decoration: underline dotted #928972 1px; text-underline-offset: 5px; }
+#chart:not([data-detail="outline"]) .family { display: none; }
+.specimen { transform: translate(-50%, -100%); padding: 2px 6px; border: none; background: #f8f6edee; font: italic 1rem Georgia,serif; }
+.specimen:hover, .specimen[aria-pressed="true"] { color: #804726; }
+.specimen img, .specimen small, .specimen em, .specimen i { display: none; }
+[data-detail="outline"] .specimen { transform: translate(-50%,-50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; background: transparent; }
+[data-detail="outline"] .specimen span { display: none; }
+[data-detail="outline"] .specimen i { display: block; margin: auto; width: 6px; height: 6px; border-radius: 50%; background: #49583a; box-shadow: 0 0 0 1px #faf7ed; }
+[data-detail="fossils"] .specimen { display: grid; grid-template-columns: 50px 1fr; column-gap: 8px; max-width: 235px; width: max-content; padding: 6px; border-left: 2px solid #988664; text-align: left; }
+[data-detail="fossils"] .specimen img { display: block; grid-row: span 3; width: 50px; height: 60px; object-fit: contain; }
+[data-detail="fossils"] .specimen small, [data-detail="fossils"] .specimen em { display: block; font: normal .8rem/1.25 system-ui,sans-serif; }
+[data-detail="fossils"] .specimen small { color: #615b48; }
+.near-present { transform: translate(-90%, -100%); }
+.zoom-hint { padding-bottom: 10px; }
+.legend i { border-color: #324a35; }
+.legend .dashed { border-top: 4px double #847460; }
+.profile { display: grid; grid-template-columns: minmax(160px,26%) 1fr; }
+.profile-text { align-self: center; }
+.profile figure { display: grid; align-content: center; }
+@media (max-width: 540px) {
+  .profile { grid-template-columns: 1fr; }
+  .family { font-size: .9rem; }
+  [data-detail="fossils"] .specimen { max-width: 184px; grid-template-columns: 33px 1fr; }
+  [data-detail="fossils"] .specimen img { width: 33px; }
+}
+
+.find, .find-twig { display: none; }
+[data-detail="fossils"] .find { display: block; position: absolute; z-index: 1; padding: 1px 4px; border-left: 2px solid #945c38; background: #faf7ed; color: #66412a; font: .8rem/1.4 Georgia,serif; }
+[data-detail="fossils"] #lines .find-twig { display: block; stroke: #94694c; stroke-width: 1; }
+
+/* A map plate fills the explorer; specimen details open over the current camera. */
+main { max-width: 1600px; padding: clamp(10px,2vw,28px); }
+header { padding: 12px 0 16px; border-top: 0; }
+header h1 { font-size: clamp(2rem,4vw,3.2rem); }
+header p { margin-top: 5px; }
+.scroll { height: clamp(385px,68vh,850px); touch-action: pan-x pan-y; }
+.toolbar { padding-block: 10px; }
+.map-mode .ruler, .map-mode .legend span:not(.map-key), body:not(.map-mode) .map-key { display: none; }
+.map-mode #chart { background: radial-gradient(ellipse at 40% 30%,#fcfdf5,#e8efdb); }
+#lines .stem { fill: #516740; }
+.map-mode .family { color: #244a36; background: #f5f9e9; border: 1px solid #92ac7f; border-radius: 24px; transform: translate(-50%,-50%); padding: 5px 12px; font: italic clamp(.85rem,1.8vw,1.55rem) Georgia,serif; text-decoration: none; box-shadow: 0 2px 5px #33442818; }
+.map-mode #chart .map-leaf { width: var(--leaf-size); height: var(--leaf-size); display: block; transform: translate(-50%,-50%); padding: 0; border: 3px solid #5f814d; border-radius: 65% 12% 62% 48%; background: #e3ebce; box-shadow: 0 2px 4px #25382422; }
+.map-mode #chart .map-leaf img { width: 100%; height: 100%; display: block; border-radius: inherit; object-fit: cover; }
+.map-mode #chart .map-leaf:hover, .map-mode #chart .map-leaf[aria-pressed=true] { border-color: #904f28; }
+.map-mode #chart .map-leaf span, .map-mode #chart .map-leaf small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border-radius: 5px; width: max-content; background: #f5f8e9eb; padding: 1px 4px; }
+.map-mode #chart:not([data-detail=outline]) .map-leaf span, .map-mode #chart .map-leaf:focus-visible span, .map-mode #chart .map-leaf:hover span { display: block; z-index: 1; }
+.map-mode #chart[data-detail=fossils] .map-leaf small { display: block; top: calc(100% + 20px); }
+.map-mode #chart:not([data-detail=outline]) .family { display: block; }
+.close-profile { display: flex; justify-content: flex-end; padding: 10px; }
+#inspector .profile { border: 0; border-radius: 0; }
+.search-label select { max-width: 15rem; }
+@media (max-width: 600px) {
+  .map-mode .family { padding: 3px 5px; font-size: .8rem; }
+  .search-label { display: flex; align-items: center; gap: 4px; }
+  .tools { gap: 5px; }
+  .tools button { padding: 7px 9px; }
+  .toolbar { gap: 5px; }
+}
+#life-map { height: clamp(385px,68vh,850px); position:relative; overflow:hidden; background: radial-gradient(ellipse at 42% 36%,#fbfcf2,#e5edd7); touch-action:none; cursor:grab; user-select:none; }
+#life-map:active { cursor:grabbing; }
+#life-map svg { position:absolute; inset:0; width:100%; height:100%; }
+#life-map button { position:absolute; transform:translate(-20%,-100%); max-width:160px; white-space:normal; border:0; border-radius:5px; background:#f5f8e8ed; color:#254432; cursor:pointer; padding:2px 5px; font:italic clamp(.86rem,1.5vw,1.24rem) Georgia,serif; }
+#life-map button:hover,#life-map button:focus-visible { background:#e0edcb; }
+#life-map button.tip { font-size:.86rem; border-bottom:2px solid #93a77a; }
+#life-map button img { display:block; margin:auto; width:64px; height:64px; object-fit:cover; border-radius:60% 12% 58% 42%; border:3px solid #638151; }
+#ancestry { padding:5px 20px; font-size:.85rem; color:#38513a; background:#edf2e5; }
+body:not(.map-mode) #ancestry { display:none; }
+
+/* A dark understory lets lineage colors and the species portraits carry the map. */
+body.map-mode { background:#101c1a; color:#f1f1de; }
+.map-mode main { max-width:1800px; padding:clamp(10px,2vw,30px); }
+.map-mode header { display:flex; flex-wrap:wrap; gap:5px 28px; align-items:baseline; padding:0 0 16px; }
+.map-mode header h1 { font:normal clamp(2.4rem,5vw,4.4rem)/1 Georgia,serif; letter-spacing:-.065em; }
+.map-mode header p { color:#bfcdc0; }
+.map-mode .tree-panel { background:#152821; border:1px solid #526254; border-radius:16px; }
+.map-mode .toolbar { background:#192b25; border-color:#394c40; }
+.map-mode .toolbar h2 { font-size:1.4rem; }
+.map-mode .tools button { background:#30473c; color:#f5f1dd; border:1px solid #566858; }
+.map-mode .tools button:hover { background:#405d4c; }
+.map-mode .search-label,.map-mode .zoom-hint { color:#c5d2c7; }
+.map-mode .zoom-hint { background:#142620; font-size:.83rem; padding-block:7px; }
+.map-mode #ancestry { background:#1a322b; color:#e5cfa0; border-bottom:1px solid #384d3d; padding-block:6px; }
+#life-map { height:clamp(490px,70svh,950px); background:#122b24; isolation:isolate; }
+#life-map::before { content:""; pointer-events:none; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(10,28,24,.61),rgba(11,31,27,.91) 50%,#102821ee),url('images/primates/ringtail.jpg') left 38% / cover; }
+#life-map:not([data-overview=true])::before { background:radial-gradient(ellipse at 54% 48%,#234137,#102820 85%); }
+#life-map button { background:#152922ed; color:#f6efda; border:1px solid var(--tint,#95b09b); border-radius:40px; padding:4px 12px 4px 4px; display:flex; align-items:center; gap:8px; transform:translate(-20%,-50%); max-width:min(230px,42vw); box-shadow:0 3px 12px #0006; line-height:1.08; text-align:left; }
+#life-map button.tip { border:1px solid var(--tint); }
+#life-map button:not(:has(img)) { padding:5px 12px; }
+#life-map button[data-key=Primates] { transform:translate(-12%,-100%); font-size:clamp(1rem,2vw,1.7rem); }
+#life-map button img { flex:none; width:clamp(32px,4.7vw,67px); height:clamp(32px,4.7vw,67px); border:2px solid var(--tint); border-radius:50%; }
+#life-map button:hover,#life-map button:focus-visible { background:#335044; color:#fff; z-index:3; }
+.map-mode .legend { background:#1a2d25; color:#d1dcce; border-color:#3b4f42; }
+.map-mode .note,.map-mode .note a { color:#c1cfc2; }
+dialog { color:#24362c; background:#fafbf6; }
+#inspector .profile { grid-template-columns: minmax(180px,38%) 1fr; }
+#inspector #portrait { height:clamp(210px,35vh,350px); object-fit:contain; background:#172921; }
+@media(max-width:600px) {
+  .map-mode header { padding:5px 2px 12px; }
+  #life-map { height:clamp(530px,70svh,760px); }
+  #life-map button { font-size:.84rem; max-width:135px; gap:4px; padding-right:6px; }
+  #life-map button img { width:34px;height:34px; }
+  .map-mode .toolbar { padding:9px; }
+  #inspector .profile { grid-template-columns:1fr; }
+}
