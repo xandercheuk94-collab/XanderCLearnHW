@@ -1,7 +1,3 @@
-4. How intuitive was the app to use?
-
-It was initially difficult to understand the order of operations. I spent around five minutes reading and testing different buttons before figuring it out.
-
 5. Would the app help someone who is new to the subject?
 
 Yes, it is very helpful for understanding how evolution responds to changes in the environment, once you figure out how to use it.

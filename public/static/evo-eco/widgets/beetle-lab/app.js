@@ -106,6 +106,14 @@ function renderControls() {
   $('selected-count').textContent = `${selected.size} selected`;
   $('pool-heading').textContent = selected.size < 2 ? `Choose ${selected.size ? '1 more parent' : 'at least 2 parents'}` : `${selected.size} parents ready to breed`;
   $('breed').disabled = selected.size < 2;
+  const canContinue = season.survivors.length >= 2;
+  $('environment-step').setAttribute('aria-current', canContinue ? 'false' : 'step');
+  $('choose-step').setAttribute('aria-current', canContinue && selected.size < 2 ? 'step' : 'false');
+  $('hatch-step').setAttribute('aria-current', selected.size >= 2 ? 'step' : 'false');
+  $('next-step').textContent = !canContinue
+    ? 'Next: adjust the environment so at least two beetles can breed.'
+    : selected.size < 2 ? `Next: choose ${2 - selected.size} ${selected.size ? 'more parent' : 'parents'} using the + buttons below.`
+    : `Next: hatch generation ${generation + 1}, then compare it with the previous generation.`;
   $('breed').innerHTML = `Hatch generation ${generation + 1} <span aria-hidden="true">→</span>`;
   $('clear-selection').disabled = selected.size === 0;
   $('select-all').disabled = selected.size === season.survivors.length;
