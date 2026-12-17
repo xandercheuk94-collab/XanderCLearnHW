@@ -1,6 +1,3 @@
-8. Is this app essentially a duplicate of another app or project you’ve seen?
-No. Although other selective breeding simulations exist, Xander's app feels distinct because of its focus on breeding increasingly fast and large beetles over multiple generations and its inclusion of ethical disclaimers about eugenics.
-
 App Peer Feedback
 App name Beetle Lab - Xander
 Reviewer Morgan
