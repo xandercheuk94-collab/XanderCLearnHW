@@ -1,5 +1,3 @@
-3. How clear were the app’s explanations?
-The explanations were clear and helpful. I particularly appreciated the disclaimers about the dangers and ethical issues of eugenics, as they provided important context for the simulation.
 4. How intuitive was the app to use?
 The app was very intuitive and had a user-friendly interface. I found it easy to breed beetles and continue through multiple generations without getting confused.
 5. Would the app help someone who is new to the subject?
