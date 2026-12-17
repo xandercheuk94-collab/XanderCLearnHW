@@ -44,6 +44,14 @@ export const STATS_WIDGETS: Record<string, WidgetInfo> = {
   't-test-for-means': { title: 't-Test for Means', src: '/static/stats/widgets/t-test-for-means/t-test-for-means.html', blurb: "Compare two sample means and see how the t statistic and p-value respond to spread and sample size." }
 }
 
+export const EVO_ECO_WIDGETS: Record<string, WidgetInfo> = {
+  'beetle-lab': {
+    title: 'Beetle Lab',
+    src: '/static/evo-eco/widgets/beetle-lab/index.html',
+    blurb: 'Choose your breeders, hatch a new generation, and discover what appearances can hide in a fictional beetle population.',
+  },
+}
+
 export const HISTORY_WIDGETS: Record<string, WidgetInfo> = {
   'chocolate-history': { title: 'Chocolate: A Global History', src: '/static/history/widgets/chocolate-history/chocolate-history.html', blurb: "Trace chocolate's path across the globe from Mesoamerica to modern trade." },
   'timeline-map': { title: 'Chocolate: Timeline Map', src: '/static/history/widgets/chocolate-history/timeline-map.html', blurb: "Scrub a timeline to see where chocolate was grown, traded, and enjoyed over the centuries." },
