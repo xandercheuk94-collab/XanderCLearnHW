@@ -1,5 +1,3 @@
-6. How would you describe the app’s visual design?
-The app felt user-friendly and well organized. The interface made it easy to focus on breeding beetles and developing their different traits without becoming overwhelmed.
 7. How long did the app hold your attention?
 The app held my attention for the entire 10 minutes that I used it. I was motivated to continue playing because I wanted to create increasingly fast and large beetles over multiple generations.
 8. Is this app essentially a duplicate of another app or project you’ve seen?
