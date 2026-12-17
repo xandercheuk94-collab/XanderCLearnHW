@@ -1,7 +1,3 @@
-2. Did you learn anything from the app?
-
-Yes, I learned through examples with different parents which genes survive across generations and how evolution responds to environmental changes.
-
 3. How clear were the app’s explanations?
 
 It took me a while to understand whether the “Field Notes” section represented a resulting beetle or the average of the generation. I recommend manually replacing some of the vague AI-generated data titles.
