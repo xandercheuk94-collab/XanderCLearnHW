@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203c34">
+  <title>Beetle Lab · Evo Eco</title>
+  <link rel="stylesheet" href="/static/evo-eco/widgets/beetle-lab/styles.css">
+</head>
+<body>
+  <div class="lab">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span><div><p class="eyebrow">EVO ECO / EXPERIMENT 01</p><h1>Beetle Lab<span>.</span></h1></div></div>
+      <button id="restart" class="quiet">↻ <span>Restart experiment</span></button>
+    </header>
+    <section class="intro" aria-label="Experiment introduction">
+      <div><h2>A population. A choice. A new generation.</h2><p>Meet the fictional glimmer beetles. Choose which ones breed, then see what their offspring inherit.</p></div>
+      <span class="edition">CONNECTED TRAITS</span>
+    </section>
+    <section class="season-panel" aria-labelledby="season-title">
+      <p class="eyebrow">EXTERNAL PRESSURES</p><h2 id="season-title">A trait helps only in context.</h2>
+      <p>Faster beetles spend more energy moving; larger beetles require more food to maintain their bodies. Shared genes can also raise speed while reducing energy efficiency. Watch food demand and feeding margin as you select. Heat specialization can leave beetles less cold tolerant.</p>
+      <label class="season-enable"><input id="season-enabled" type="checkbox" checked> Apply food scarcity, mold and predator pressures</label>
+      <p>Temperature always applies, including when the extra pressures above are off. A beetle outside its temperature range cannot breed.</p>
+      <div class="season-settings">
+        <label>Season temperature (°C)<input id="season-temperature" type="range" min="0" max="45" step="1" value="24"><output id="temperature-value"></output></label>
+        <label>Food scarcity: minimum feeding margin<input id="season-food" type="range" min="0" max="12" step="0.25" value="5.5"><output id="food-value"></output></label>
+        <label>Mold outbreak: minimum resistance index<input id="season-pathogen" type="range" min="0" max="12" step="0.25" value="0"><output id="pathogen-value"></output></label>
+        <label>Predators: minimum speed (mm/s)<input id="season-predators" type="range" min="0" max="16" step="0.25" value="0"><output id="predators-value"></output></label>
+      </div>
+      <div id="season-result" class="season-result" role="status" aria-live="polite"></div>
+      <p class="season-assumptions">Fictional model: demand = 1 + 0.08 × speed above 8 mm/s + 0.10 × size above 9 mm. Feeding margin = efficiency ÷ demand; higher food scarcity requires a higher margin. These coefficients illustrate costs, not measurements of real beetles. Each beetle must meet every active requirement to breed. Outside its activity range it cannot forage for the season, not instantly die. Failed beetles remain visible. Settings reassess the same cohort; at least two survivors can refill the next generation to 24. No real-world extinction forecast.</p>
+    </section>
+    <section class="tradeoff-panel" aria-labelledby="tradeoff-title"><h2 id="tradeoff-title">What is your selection costing?</h2><div id="tradeoff-summary" class="tradeoff-grid"></div></section>
+    <section class="ethics-panel" aria-labelledby="ethics-title">
+      <h2 id="ethics-title">Why eugenics is wrong</h2>
+      <p>Eugenics used claims about heredity to rank people and justify coercion, forced sterilization, racism, and discrimination against disabled people. Human dignity and reproductive freedom do not depend on anyone’s genes or performance.</p>
+      <p>This beetle model illustrates why a single “best” trait is misleading: genes can affect several traits, environments change, and narrow selection can remove variants that may help later. It does not model human societies or establish that every improvement causes harm. Eugenics is wrong even when a biological trade-off does not occur.</p>
+      <a href="https://www.genome.gov/about-genomics/fact-sheets/Eugenics-and-Scientific-Racism" target="_blank" rel="noreferrer">Read NHGRI: Eugenics and Scientific Racism ↗</a>
+    </section>
+    <div class="workbench">
+      <section class="habitat-panel" aria-label="Beetle population">
+        <div class="habitat-header"><div><span class="eyebrow">THE HABITAT</span><h2>Generation <span id="generation">0</span></h2></div><span class="population-pill">24 beetles <span aria-hidden="true">•</span> <span id="selected-count">0 selected</span></span></div>
+        <div class="habitat-tools"><label class="metric-picker" for="compare-trait">Compare <select id="compare-trait"></select></label><p class="habitat-hint" id="measurement-hint"></p></div>
+        <div id="population" class="population"></div>
+        <div class="habitat-key"><span><i class="key-moss"></i> Moss shell</span><span><i class="key-amber"></i> Amber shell</span><span>Every beetle carries more than you can see.</span></div>
+      </section>
+      <aside class="inspector-panel" aria-label="Beetle inspector">
+        <p class="eyebrow">UNDER THE LENS</p>
+        <div id="inspector"></div>
+      </aside>
+    </div>
+    <section class="breeding-panel" aria-label="Breeding controls">
+      <div class="pool-info"><p class="eyebrow">YOUR BREEDING POOL</p><h2 id="pool-heading">Choose at least 2 parents</h2><p>Each offspring gets two distinct parents, chosen equally at random from your pool.</p><div class="pool-actions"><button id="select-all" class="text-button">Select all 24</button><button id="clear-selection" class="text-button" disabled>Clear selection</button></div></div>
+      <div id="pool" class="pool" aria-label="Selected parents"></div>
+      <div class="hatch"><button id="breed" class="primary" disabled>Hatch generation 1 <span aria-hidden="true">→</span></button><p>24 offspring replace the current generation.</p></div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Your founding population is ready. What will you select for?</p>
+    <section class="census" aria-labelledby="census-title">
+      <div class="section-title"><div><p class="eyebrow">FIELD NOTES</p><h2 id="census-title">Inside the population</h2></div><p>Appearance counts beetles. Allele frequency counts gene copies.</p></div>
+      <div id="census" class="census-grid"></div>
+      <div id="quantitative-census" class="quantitative-census" aria-label="Quantitative trait averages"></div>
+    </section>
+    <details class="notebook"><summary>Generation notebook <span id="history-count">1 entry</span></summary><p>Each row records the whole population after hatching. Allele frequencies include hidden copies. Functional traits record observed / inherited means, with the mean environmental effect underneath. All are in the column’s units.</p><div class="table-scroll"><table><caption>Population history · 24 beetles per generation</caption><thead><tr><th scope="col">Generation</th><th scope="col">Breeders</th><th scope="col">Shell: moss / amber</th><th scope="col">Markings: spotted / plain</th><th scope="col">Antennae: long / short</th><th scope="col">G / g</th><th scope="col">S / s</th><th scope="col">L / l</th><th scope="col">Speed (mm/s)<br>observed / inherited</th><th scope="col">Body size (mm)<br>observed / inherited</th><th scope="col">Energy efficiency (index)<br>observed / inherited</th><th scope="col">Disease resistance (index)<br>observed / inherited</th><th scope="col">Heat tolerance (°C, upper)<br>observed / inherited</th><th scope="col">Cold tolerance (°C, lower)<br>observed / inherited</th></tr></thead><tbody id="history"></tbody></table></div></details>
+    <details class="model-notes"><summary>About this experiment</summary>
+      <div class="notes-grid"><div><h3>One genome, connected characteristics</h3>
+        <p>Glimmer beetles are fictional. Shell color, markings, and antenna length keep their dominant–recessive inheritance. Six functional traits depend on additive contributions from a common genome of 33 quantitative loci. Variant 0 is the reference; each copy of variant 1 adds a locus’s effect. There is no dominance at these loci.</p>
+        <p>Some loci influence just one trait; others influence several (pleiotropy). V1 and V2 increase speed but reduce movement efficiency. I1 and I2 increase resistance to the fictional mold pathogen but reduce inherited adult size, representing a defense–growth allocation trade-off. This is a size effect, not a separate growth-rate model.</p>
+        <p>H1 and H2 raise both temperature thresholds, extending heat tolerance but reducing cold tolerance. C1 lowers both, with the opposite trade-off. Other alleles have no modeled cost: E1 raises speed and efficiency, while R1 extends both temperature tolerances and increases resistance. These illustrative pathway labels and effect sizes are not identified real beetle genes or universal biological rules.</p>
+      </div><div><h3>Costs travel with variants, not your choices</h3>
+        <p>Each offspring inherits one allele per locus from each parent, once. Every effect of that allele is then calculated from the same inherited copy. A shared locus cannot independently pass its speed effect and its efficiency effect. All loci are unlinked; separate loci can assort into new combinations. Independent effects and environmental differences can reinforce or offset trade-offs, so improvements need not always carry a cost.</p>
+        <p>Observed value = inherited value + individual environmental effect. Effects are sampled once at birth from the same symmetric, zero-mean distribution in every generation; they are not inherited. Body size has the largest environmental variation. Inherited values describe expectations in the average modeled environment, not maximums.</p>
+        <p>Efficiency and resistance are separate fictional assay indices, not percentages or an overall fitness score. Seasonal survival uses the visible fictional thresholds above, without changing inherited traits. Thresholds apply equally to every generation, independently of the selection target. There is no mutation, automatic rescue, or forced trade-off. Failed beetles stay visible but cannot breed while the season is applied.</p>
+        <p>References: <a href="https://www.genome.gov/genetics-glossary/Polygenic-Trait" target="_blank" rel="noreferrer">NHGRI · Polygenic traits ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11330371/" target="_blank" rel="noreferrer">Pleiotropy and quantitative traits ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7114998/" target="_blank" rel="noreferrer">Ecoimmunology and trade-offs ↗</a></p>
+      </div></div>
+    </details>
+    <footer>BEETLE LAB <span>Observe. Select. Hatch. Repeat.</span><span>Fictional organisms · Real inheritance rules</span></footer>
+  </div>
+  <dialog id="restart-dialog"><form method="dialog"><p class="eyebrow">A FRESH EXPERIMENT</p><h2>Start a new population?</h2><p>This replaces your beetles and clears the generation notebook. The experiment is kept in this tab only.</p><div class="dialog-actions"><button value="cancel" class="quiet">Keep experimenting</button><button value="restart" class="primary">Restart</button></div></form></dialog>
+  <script type="module" src="/static/evo-eco/widgets/beetle-lab/app.js"></script>
+</body>
+</html>
