@@ -1,6 +1,3 @@
-2. Did you learn anything from the app?
-If yes, explain what you learned in your own words and what helped it click. If no, explain what got in the way.
-Answer: I learned the particulars of how genetics of survivors can affect the next generation of a species.
 3. How clear were the app’s explanations?
 Point to an explanation that helped you or left you with a question. What made it clear or confusing?
 Answer: the explanations on the side bar to the right of the beetles were the most helpful, they were just small. The rest of the explanations felt less important
