@@ -1,5 +1,3 @@
-4. How intuitive was the app to use?
-The app was very intuitive and had a user-friendly interface. I found it easy to breed beetles and continue through multiple generations without getting confused.
 5. Would the app help someone who is new to the subject?
 Yes, I think the app would be very helpful for a beginner. Being able to experiment with different traits and observe changes over generations makes selective breeding easier to understand.
 6. How would you describe the app’s visual design?
