@@ -1,10 +1,3 @@
-App Peer Feedback
-App name Beetle Lab - Xander
-Reviewer Morgan
-Try the app before answering. Use specific examples so the developer knows what worked and where you got stuck.
-1. What was your overall experience using the app?
-Describe one thing that worked well and one moment that felt frustrating or confusing.
-Answer: making new generations worked really well, but the top sliders were confusing
 2. Did you learn anything from the app?
 If yes, explain what you learned in your own words and what helped it click. If no, explain what got in the way.
 Answer: I learned the particulars of how genetics of survivors can affect the next generation of a species.

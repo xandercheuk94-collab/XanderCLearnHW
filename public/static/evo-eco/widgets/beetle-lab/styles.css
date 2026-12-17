@@ -53,3 +53,5 @@
 .experiment-steps{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}.experiment-steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.experiment-steps li{padding:10px;border:2px solid transparent;border-radius:8px}.experiment-steps li[aria-current=step]{border-color:var(--green);background:#edf1e3}.experiment-steps a{color:var(--green);font-weight:600}.experiment-steps li p{font-size:.9rem;margin-top:7px;color:var(--muted)}#next-step{margin-top:12px;font-weight:600;font-size:.95rem}@media(max-width:600px){.experiment-steps ol{grid-template-columns:1fr;gap:4px}}
 
 .season-model{margin-top:14px}.season-model summary{font-size:.9rem}.season-model p{margin-top:12px}.ethics-panel{margin-top:18px}
+
+.season-settings label{font-size:.95rem}.season-settings label small{grid-column:1/-1;font-size:.88rem;line-height:1.6;color:var(--muted)}.season-settings input:disabled{opacity:.4}.season-settings label:has(input:disabled) output{opacity:.5}

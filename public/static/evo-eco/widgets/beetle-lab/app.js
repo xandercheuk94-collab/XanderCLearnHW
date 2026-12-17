@@ -18,6 +18,7 @@ let season;
 function renderSeason() {
   const conditions = { enabled: $('season-enabled').checked };
   for (const key of ['temperature', 'food', 'pathogen', 'predators']) {
+    $(`season-${key}`).disabled = key !== 'temperature' && !conditions.enabled;
     conditions[key] = Number($(`season-${key}`).value);
     $(`${key}-value`).textContent = conditions[key];
   }

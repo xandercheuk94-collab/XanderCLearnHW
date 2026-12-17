@@ -25,15 +25,15 @@
       <p id="next-step" role="status" aria-live="polite"></p>
     </nav>
     <section class="season-panel" aria-labelledby="season-title">
-      <p class="eyebrow">EXTERNAL PRESSURES</p><h2 id="season-title">A trait helps only in context.</h2>
+      <p class="eyebrow">EXTERNAL PRESSURES</p><h2 id="season-title">Set the environment for this generation</h2>
 
       <label class="season-enable"><input id="season-enabled" type="checkbox" checked> Apply food scarcity, mold and predator pressures</label>
-      <p>Temperature always applies, including when the extra pressures above are off. A beetle outside its temperature range cannot breed.</p>
+      <p>Sliders reassess the current beetles immediately; they do not change genes or create offspring. Changing conditions can make beetles eligible again. Hatch uses the current settings for the next generation too. Temperature always applies. Uncheck extra pressures to disable the other three requirements.</p>
       <div class="season-settings">
-        <label>Season temperature (°C)<input id="season-temperature" type="range" min="0" max="45" step="1" value="24"><output id="temperature-value"></output></label>
-        <label>Food scarcity: minimum feeding margin<input id="season-food" type="range" min="0" max="12" step="0.25" value="5.5"><output id="food-value"></output></label>
-        <label>Mold outbreak: minimum resistance index<input id="season-pathogen" type="range" min="0" max="12" step="0.25" value="0"><output id="pathogen-value"></output></label>
-        <label>Predators: minimum speed (mm/s)<input id="season-predators" type="range" min="0" max="16" step="0.25" value="0"><output id="predators-value"></output></label>
+        <label>Temperature (°C)<input aria-describedby="temperature-help" id="season-temperature" type="range" min="0" max="45" step="1" value="24"><output for="season-temperature" id="temperature-value"></output><small id="temperature-help">Warmer is not always better: each beetle must be within its own activity temperature range.</small></label>
+        <label>Food scarcity: required feeding margin (index)<input aria-describedby="food-help" id="season-food" type="range" min="0" max="12" step="0.25" value="5.5"><output for="season-food" id="food-value"></output><small id="food-help">Higher means less food: only beetles whose efficiency ÷ food demand meets this minimum can breed. Zero removes this requirement.</small></label>
+        <label>Mold: required resistance (index)<input aria-describedby="pathogen-help" id="season-pathogen" type="range" min="0" max="12" step="0.25" value="0"><output for="season-pathogen" id="pathogen-value"></output><small id="pathogen-help">Higher means a stronger mold outbreak: beetles need at least this resistance to breed. Zero removes this requirement.</small></label>
+        <label>Predators: required speed (mm/s)<input aria-describedby="predators-help" id="season-predators" type="range" min="0" max="16" step="0.25" value="0"><output for="season-predators" id="predators-value"></output><small id="predators-help">Higher means faster predators: beetles need at least this speed to breed. Zero removes this requirement.</small></label>
       </div>
       <div id="season-result" class="season-result" role="status" aria-live="polite"></div>
       <details class="season-model"><summary>How season requirements and food costs work</summary><p>Faster beetles spend more energy moving; larger beetles require more food to maintain their bodies. Shared genes can also raise speed while reducing energy efficiency. Watch food demand and feeding margin as you select. Heat specialization can leave beetles less cold tolerant.</p><p class="season-assumptions">Fictional model: demand = 1 + 0.08 × speed above 8 mm/s + 0.10 × size above 9 mm. Feeding margin = efficiency ÷ demand; higher food scarcity requires a higher margin. These coefficients illustrate costs, not measurements of real beetles. Each beetle must meet every active requirement to breed. Outside its activity range it cannot forage for the season, not instantly die. Failed beetles remain visible. Settings reassess the same cohort; at least two survivors can refill the next generation to 24. No real-world extinction forecast.</p></details>
