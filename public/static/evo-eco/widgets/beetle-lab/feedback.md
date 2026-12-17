@@ -1,5 +1,3 @@
-7. How long did the app hold your attention?
-The app held my attention for the entire 10 minutes that I used it. I was motivated to continue playing because I wanted to create increasingly fast and large beetles over multiple generations.
 8. Is this app essentially a duplicate of another app or project you’ve seen?
 No. Although other selective breeding simulations exist, Xander's app feels distinct because of its focus on breeding increasingly fast and large beetles over multiple generations and its inclusion of ethical disclaimers about eugenics.
 
