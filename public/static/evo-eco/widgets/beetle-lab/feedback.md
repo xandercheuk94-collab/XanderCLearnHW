@@ -1,6 +1,3 @@
-4. How intuitive was the app to use?
-Were the interface and controls easy to figure out? Was it clear what to do first and what came next? Describe where you moved through easily or had to guess.
-Answer: making the beetles took me a second, but was really intuitive when I realized
 5. Would the app help someone who is new to the subject?
 How much did you already know about the topic? What could a beginner figure out on their own, and where might they need more background?
 Answer: I knew kind of how genetics worked, and I definitely didn’t need any prior knowledge of beetles.
