@@ -1,6 +1,3 @@
-5. Would the app help someone who is new to the subject?
-How much did you already know about the topic? What could a beginner figure out on their own, and where might they need more background?
-Answer: I knew kind of how genetics worked, and I definitely didn’t need any prior knowledge of beetles.
 6. How would you describe the app’s visual design?
 Did it feel clean, cluttered, polished, rough, or something else? Point to a specific design choice that gave you that impression.
 Answer: website was super polished, the beetle box was really clean.
