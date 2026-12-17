@@ -1,7 +1,3 @@
-5. Would the app help someone who is new to the subject?
-
-Yes, it is very helpful for understanding how evolution responds to changes in the environment, once you figure out how to use it.
-
 6. How would you describe the app’s visual design?
 
 It looks polished and clean, and the UI elements and buttons are clear, although it seems a bit cluttered at first glance.
