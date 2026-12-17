@@ -45,7 +45,7 @@
         <div class="habitat-key"><span><i class="key-moss"></i> Moss shell</span><span><i class="key-amber"></i> Amber shell</span><span>Every beetle carries more than you can see.</span></div>
       </section>
       <aside class="inspector-panel" aria-label="Beetle inspector">
-        <p class="eyebrow">UNDER THE LENS</p>
+        <p class="eyebrow">ONE BEETLE · INDIVIDUAL VALUES</p>
         <div id="inspector"></div>
       </aside>
     </div>
@@ -56,12 +56,12 @@
     </section>
     <p id="status" class="status" role="status" aria-live="polite">Your founding population is ready. What will you select for?</p>
     <section class="census" aria-labelledby="census-title">
-      <div class="section-title"><div><p class="eyebrow">FIELD NOTES</p><h2 id="census-title">Inside the population</h2></div><p>Appearance counts beetles. Allele frequency counts gene copies.</p></div>
+      <div class="section-title"><div><p class="eyebrow">CURRENT GENERATION · ALL 24 BEETLES</p><h2 id="census-title">Population counts and trait averages</h2></div><p>These summaries cover all 24 beetles, including those that cannot breed. Inspect one beetle in the sidebar for its individual values. Appearance counts beetles; allele frequency counts all 48 gene copies per appearance trait.</p></div>
       <div id="census" class="census-grid"></div>
       <p class="data-key">Reading the measurements: observed = inherited value + individual environmental effect. Speed is in millimeters per second (mm/s); body size is in millimeters (mm). Efficiency and resistance are fictional indices, not percentages. Food demand is a multiplier of baseline needs; feeding margin = efficiency ÷ food demand. Each beetle is assessed individually against the season requirements.</p>
       <div id="quantitative-census" class="quantitative-census" aria-label="Quantitative trait averages"></div>
     </section>
-    <details class="notebook"><summary>Generation notebook <span id="history-count">1 entry</span></summary><p>Each row records the whole population after hatching. Allele frequencies include hidden copies. Functional traits record observed / inherited means, with the mean environmental effect underneath. All are in the column’s units.</p><div class="table-scroll"><table><caption>Population history · 24 beetles per generation</caption><thead><tr><th scope="col">Generation</th><th scope="col">Breeders</th><th scope="col">Shell: moss / amber</th><th scope="col">Markings: spotted / plain</th><th scope="col">Antennae: long / short</th><th scope="col">G / g</th><th scope="col">S / s</th><th scope="col">L / l</th><th scope="col">Speed (mm/s)<br>observed / inherited</th><th scope="col">Body size (mm)<br>observed / inherited</th><th scope="col">Energy efficiency (index)<br>observed / inherited</th><th scope="col">Disease resistance (index)<br>observed / inherited</th><th scope="col">Heat tolerance (°C, upper)<br>observed / inherited</th><th scope="col">Cold tolerance (°C, lower)<br>observed / inherited</th></tr></thead><tbody id="history"></tbody></table></div></details>
+    <details class="notebook"><summary>Population history by generation <span id="history-count">1 entry</span></summary><p>Each row records the whole population after hatching. Allele frequencies include hidden copies. Functional traits record observed / inherited means, with the mean environmental effect underneath. All are in the column’s units.</p><div class="table-scroll"><table><caption>Population history · 24 beetles per generation</caption><thead><tr><th scope="col">Generation</th><th scope="col">Breeders</th><th scope="col">Shell: moss / amber</th><th scope="col">Markings: spotted / plain</th><th scope="col">Antennae: long / short</th><th scope="col">G / g</th><th scope="col">S / s</th><th scope="col">L / l</th><th scope="col">Speed (mm/s)<br>observed / inherited</th><th scope="col">Body size (mm)<br>observed / inherited</th><th scope="col">Energy efficiency (index)<br>observed / inherited</th><th scope="col">Disease resistance (index)<br>observed / inherited</th><th scope="col">Heat tolerance (°C, upper)<br>observed / inherited</th><th scope="col">Cold tolerance (°C, lower)<br>observed / inherited</th></tr></thead><tbody id="history"></tbody></table></div></details>
     <details class="model-notes"><summary>About this experiment</summary>
       <div class="notes-grid"><div><h3>One genome, connected characteristics</h3>
         <p>Glimmer beetles are fictional. Shell color, markings, and antenna length keep their dominant–recessive inheritance. Six functional traits depend on additive contributions from a common genome of 33 quantitative loci. Variant 0 is the reference; each copy of variant 1 adds a locus’s effect. There is no dominance at these loci.</p>

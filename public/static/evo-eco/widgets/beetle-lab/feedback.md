@@ -1,7 +1,3 @@
-3. How clear were the app’s explanations?
-
-It took me a while to understand whether the “Field Notes” section represented a resulting beetle or the average of the generation. I recommend manually replacing some of the vague AI-generated data titles.
-
 4. How intuitive was the app to use?
 
 It was initially difficult to understand the order of operations. I spent around five minutes reading and testing different buttons before figuring it out.

@@ -45,9 +45,9 @@ export function quantitativeInspector(beetle) {
 }
 export function quantitativeCensus(current, founding, previous) {
   return current.map((t,i) => `<article class="census-card quantitative-summary" data-trait="${t.key}"><div class="quantitative-title"><h3>${t.label}</h3><span>${lociForTrait(t).length} LOCI · ${lociForTrait(t).filter(isSharedLocus).length} SHARED</span></div>
-    <p class="trait-context">${t.description}</p><div class="quantitative-average"><strong>${number(t.meanObserved)}</strong><span>${t.unit} average observed</span></div>
-    <p class="average-change">${signed(t.meanObserved-founding[i].meanObserved)} since founders${previous?` · ${signed(t.meanObserved-previous[i].meanObserved)} this generation`:''}</p>
-    <dl><div><dt>Average inherited value</dt><dd>${number(t.meanGenetic)} ${t.unit}</dd></div><div><dt>Inherited change from founders</dt><dd>${signed(t.meanGenetic-founding[i].meanGenetic)} ${t.unit}</dd></div><div><dt>Average environmental effect</dt><dd>${signed(t.meanEnvironment)} ${t.unit}</dd></div><div><dt>Observed range</dt><dd>${number(t.minObserved)}–${number(t.maxObserved)} ${t.unit}</dd></div></dl>
+    <p class="trait-context">${t.description}</p><div class="quantitative-average"><strong>${number(t.meanObserved)}</strong><span>${t.unit} · mean of all 24 beetles</span></div>
+    <p class="average-change">${signed(t.meanObserved-founding[i].meanObserved)} since founders${previous?` · ${signed(t.meanObserved-previous[i].meanObserved)} vs previous generation`:''}</p>
+    <dl><div><dt>Average inherited value</dt><dd>${number(t.meanGenetic)} ${t.unit}</dd></div><div><dt>Inherited change from founders</dt><dd>${signed(t.meanGenetic-founding[i].meanGenetic)} ${t.unit}</dd></div><div><dt>Average environmental effect</dt><dd>${signed(t.meanEnvironment)} ${t.unit}</dd></div><div><dt>Lowest–highest among all 24</dt><dd>${number(t.minObserved)}–${number(t.maxObserved)} ${t.unit}</dd></div></dl>
   </article>`).join('');
 }
 export function quantitativeHistoryCells(traits) {
