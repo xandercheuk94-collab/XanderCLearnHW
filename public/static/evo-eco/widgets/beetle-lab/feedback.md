@@ -1,6 +1,3 @@
-App Peer Feedback
-1. What was your overall experience using the app?
-Of the three apps I tested, this was the most captivating. I found myself wanting to breed the fastest and biggest beetles over multiple generations. I did not encounter anything particularly frustrating.
 2. Did you learn anything from the app?
 Yes, I learned more about natural selection and selective breeding. Being able to breed beetles over multiple generations helped me understand how selecting certain traits can influence future generations.
 3. How clear were the app’s explanations?
