@@ -1,7 +1,3 @@
-1. What was your overall experience using the app?
-
-It was interesting to experiment with evolution, but understanding what the different data points represented was initially frustrating.
-
 2. Did you learn anything from the app?
 
 Yes, I learned through examples with different parents which genes survive across generations and how evolution responds to environmental changes.

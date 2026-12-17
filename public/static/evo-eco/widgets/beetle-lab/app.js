@@ -68,7 +68,7 @@ function renderPopulation() {
   $('measurement-hint').textContent = `Below each beetle: ${comparison.label.toLowerCase()} (${comparison.unit}), then ${second.label.toLowerCase()} (${second.unit}).${comparison.key === 'cold' ? ' Lower means more cold tolerant.' : ''}`;
   $('population').innerHTML = population.map(b => `<article class="specimen ${season.survivors.includes(b.id) ? '' : 'season-failed'} ${selected.has(b.id) ? 'chosen' : ''} ${inspected === b.id ? 'inspected' : ''}">
     <button class="inspect-beetle" data-inspect="${b.id}" aria-label="Inspect ${name(b)}: ${description(b)}" aria-pressed="${inspected === b.id}">
-      ${beetleSVG(b)}<span class="specimen-name">${name(b)}</span>${specimenMeasurements(b, comparisonTrait)}<span class="specimen-measurements">Food ${number(resourceBudget(b).demand)}× · margin ${number(resourceBudget(b).feedingMargin)}</span>
+      ${beetleSVG(b)}<span class="specimen-name">${name(b)}</span>${specimenMeasurements(b, comparisonTrait)}<span class="specimen-measurements">Food demand ${number(resourceBudget(b).demand)}× · feeding margin ${number(resourceBudget(b).feedingMargin)}</span>
     </button>
     <button class="pick-beetle" ${season.survivors.includes(b.id) ? '' : 'disabled'} data-select="${b.id}" aria-label="${selected.has(b.id) ? 'Remove' : 'Select'} ${name(b)} ${selected.has(b.id) ? 'from' : 'for'} breeding" aria-pressed="${selected.has(b.id)}">${selected.has(b.id) ? '✓' : '+'}</button>
     ${season.survivors.includes(b.id) ? '' : '<span class="season-badge">Season failed</span>'}
