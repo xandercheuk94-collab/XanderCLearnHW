@@ -55,3 +55,15 @@
 .season-model{margin-top:14px}.season-model summary{font-size:.9rem}.season-model p{margin-top:12px}.ethics-panel{margin-top:18px}
 
 .season-settings label{font-size:.95rem}.season-settings label small{grid-column:1/-1;font-size:.88rem;line-height:1.6;color:var(--muted)}.season-settings input:disabled{opacity:.4}.season-settings label:has(input:disabled) output{opacity:.5}
+
+/* Give individual explanations room and readable type without crowding the habitat. */
+@media(min-width:1051px){.workbench{grid-template-columns:minmax(0,1fr) 340px}}
+.inspector-panel .trait-list{font-size:1rem}
+.inspector-panel .trait-context,.inspector-panel .gene-explanation,.inspector-panel .lineage p{font-size:.95rem;line-height:1.7}
+.inspector-panel .trait-list dt small,.inspector-panel .gene-grid span,.inspector-panel .gene-grid small,.inspector-panel .equation-note{font-size:.85rem}
+.inspector-panel .quantitative-breakdown dl,.inspector-panel .loci-details summary,.inspector-panel .loci-details p,.inspector-panel .loci-details table,.inspector-panel .shared-locus-title h4,.inspector-panel .locus-effects,.inspector-panel .shared-locus>p{font-size:.88rem}
+.inspector-panel .quantitative-breakdown dl>div{flex-wrap:wrap}
+.inspector-panel .shared-details summary,.inspector-panel .gene-toggle{font-size:.95rem}
+.inspector-panel .quantitative-breakdown h4{font-size:1rem}
+.inspector-panel .inheritance-row,.inspector-panel .other-effects td{font-size:.85rem}
+@media(min-width:781px) and (max-width:1050px){.inspector-panel .trait-list>div{flex-wrap:wrap}.inspector-panel .trait-list dd{margin-left:auto}}

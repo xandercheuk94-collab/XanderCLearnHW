@@ -1,6 +1,3 @@
-3. How clear were the app’s explanations?
-Point to an explanation that helped you or left you with a question. What made it clear or confusing?
-Answer: the explanations on the side bar to the right of the beetles were the most helpful, they were just small. The rest of the explanations felt less important
 4. How intuitive was the app to use?
 Were the interface and controls easy to figure out? Was it clear what to do first and what came next? Describe where you moved through easily or had to guess.
 Answer: making the beetles took me a second, but was really intuitive when I realized
