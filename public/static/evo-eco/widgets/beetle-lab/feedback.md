@@ -1,7 +1,3 @@
-7. How long did the app hold your attention?
-
-A few minutes. Once I figured out how the app worked, I wasn't really bored.
-
 8. Is this app essentially a duplicate of another app or project you’ve seen?
 
 Yes, it is similar to MIT's Beetle Breeders, where users handpick parent beetles to pass specific traits to their offspring. However, Xander's app focuses more on how populations evolve in response to environmental changes.
