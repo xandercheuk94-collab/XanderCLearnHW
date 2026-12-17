@@ -26,7 +26,7 @@
     </nav>
     <section class="season-panel" aria-labelledby="season-title">
       <p class="eyebrow">EXTERNAL PRESSURES</p><h2 id="season-title">A trait helps only in context.</h2>
-      <p>Faster beetles spend more energy moving; larger beetles require more food to maintain their bodies. Shared genes can also raise speed while reducing energy efficiency. Watch food demand and feeding margin as you select. Heat specialization can leave beetles less cold tolerant.</p>
+
       <label class="season-enable"><input id="season-enabled" type="checkbox" checked> Apply food scarcity, mold and predator pressures</label>
       <p>Temperature always applies, including when the extra pressures above are off. A beetle outside its temperature range cannot breed.</p>
       <div class="season-settings">
@@ -36,14 +36,7 @@
         <label>Predators: minimum speed (mm/s)<input id="season-predators" type="range" min="0" max="16" step="0.25" value="0"><output id="predators-value"></output></label>
       </div>
       <div id="season-result" class="season-result" role="status" aria-live="polite"></div>
-      <p class="season-assumptions">Fictional model: demand = 1 + 0.08 × speed above 8 mm/s + 0.10 × size above 9 mm. Feeding margin = efficiency ÷ demand; higher food scarcity requires a higher margin. These coefficients illustrate costs, not measurements of real beetles. Each beetle must meet every active requirement to breed. Outside its activity range it cannot forage for the season, not instantly die. Failed beetles remain visible. Settings reassess the same cohort; at least two survivors can refill the next generation to 24. No real-world extinction forecast.</p>
-    </section>
-    <section class="tradeoff-panel" aria-labelledby="tradeoff-title"><h2 id="tradeoff-title">What is your selection costing?</h2><div id="tradeoff-summary" class="tradeoff-grid"></div></section>
-    <section class="ethics-panel" aria-labelledby="ethics-title">
-      <h2 id="ethics-title">Why eugenics is wrong</h2>
-      <p>Eugenics used claims about heredity to rank people and justify coercion, forced sterilization, racism, and discrimination against disabled people. Human dignity and reproductive freedom do not depend on anyone’s genes or performance.</p>
-      <p>This beetle model illustrates why a single “best” trait is misleading: genes can affect several traits, environments change, and narrow selection can remove variants that may help later. It does not model human societies or establish that every improvement causes harm. Eugenics is wrong even when a biological trade-off does not occur.</p>
-      <a href="https://www.genome.gov/about-genomics/fact-sheets/Eugenics-and-Scientific-Racism" target="_blank" rel="noreferrer">Read NHGRI: Eugenics and Scientific Racism ↗</a>
+      <details class="season-model"><summary>How season requirements and food costs work</summary><p>Faster beetles spend more energy moving; larger beetles require more food to maintain their bodies. Shared genes can also raise speed while reducing energy efficiency. Watch food demand and feeding margin as you select. Heat specialization can leave beetles less cold tolerant.</p><p class="season-assumptions">Fictional model: demand = 1 + 0.08 × speed above 8 mm/s + 0.10 × size above 9 mm. Feeding margin = efficiency ÷ demand; higher food scarcity requires a higher margin. These coefficients illustrate costs, not measurements of real beetles. Each beetle must meet every active requirement to breed. Outside its activity range it cannot forage for the season, not instantly die. Failed beetles remain visible. Settings reassess the same cohort; at least two survivors can refill the next generation to 24. No real-world extinction forecast.</p></details>
     </section>
     <div class="workbench">
       <section class="habitat-panel" aria-label="Beetle population">
@@ -63,6 +56,13 @@
       <div class="hatch"><button id="breed" class="primary" disabled>Hatch generation 1 <span aria-hidden="true">→</span></button><p>24 offspring replace the current generation.</p></div>
     </section>
     <p id="status" class="status" role="status" aria-live="polite">Your founding population is ready. What will you select for?</p>
+    <section class="tradeoff-panel" aria-labelledby="tradeoff-title"><h2 id="tradeoff-title">What is your selection costing?</h2><div id="tradeoff-summary" class="tradeoff-grid"></div></section>
+    <section class="ethics-panel" aria-labelledby="ethics-title">
+      <h2 id="ethics-title">Why eugenics is wrong</h2>
+      <p>Eugenics used claims about heredity to rank people and justify coercion, forced sterilization, racism, and discrimination against disabled people. Human dignity and reproductive freedom do not depend on anyone’s genes or performance.</p>
+      <p>This beetle model illustrates why a single “best” trait is misleading: genes can affect several traits, environments change, and narrow selection can remove variants that may help later. It does not model human societies or establish that every improvement causes harm. Eugenics is wrong even when a biological trade-off does not occur.</p>
+      <a href="https://www.genome.gov/about-genomics/fact-sheets/Eugenics-and-Scientific-Racism" target="_blank" rel="noreferrer">Read NHGRI: Eugenics and Scientific Racism ↗</a>
+    </section>
     <section class="census" aria-labelledby="census-title">
       <div class="section-title"><div><p class="eyebrow">CURRENT GENERATION · ALL 24 BEETLES</p><h2 id="census-title">Population counts and trait averages</h2></div><p>These summaries cover all 24 beetles, including those that cannot breed. Inspect one beetle in the sidebar for its individual values. Appearance counts beetles; allele frequency counts all 48 gene copies per appearance trait.</p></div>
       <div id="census" class="census-grid"></div>

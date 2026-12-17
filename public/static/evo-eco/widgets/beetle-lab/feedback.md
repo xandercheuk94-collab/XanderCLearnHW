@@ -1,7 +1,3 @@
-6. How would you describe the app’s visual design?
-
-It looks polished and clean, and the UI elements and buttons are clear, although it seems a bit cluttered at first glance.
-
 7. How long did the app hold your attention?
 
 A few minutes. Once I figured out how the app worked, I wasn't really bored.
