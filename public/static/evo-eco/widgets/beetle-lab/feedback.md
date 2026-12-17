@@ -1,5 +1,3 @@
-5. Would the app help someone who is new to the subject?
-Yes, I think the app would be very helpful for a beginner. Being able to experiment with different traits and observe changes over generations makes selective breeding easier to understand.
 6. How would you describe the app’s visual design?
 The app felt user-friendly and well organized. The interface made it easy to focus on breeding beetles and developing their different traits without becoming overwhelmed.
 7. How long did the app hold your attention?
