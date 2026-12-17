@@ -1,7 +1,3 @@
-8. Is this app essentially a duplicate of another app or project you’ve seen?
-
-Yes, it is similar to MIT's Beetle Breeders, where users handpick parent beetles to pass specific traits to their offspring. However, Xander's app focuses more on how populations evolve in response to environmental changes.
-
 App Peer Feedback
 1. What was your overall experience using the app?
 Of the three apps I tested, this was the most captivating. I found myself wanting to breed the fastest and biggest beetles over multiple generations. I did not encounter anything particularly frustrating.
